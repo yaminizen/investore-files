@@ -1,0 +1,28 @@
+server:
+  port: 9000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+spring:
+  application:
+    name: investor-file-api
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/investor_files
+      database: investor_files
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+aws:
+  s3:
+    bucket-name: ${AWS_S3_BUCKET:your-bucket-name}
+    region: ${AWS_REGION:us-east-1}
+    access-key-id: ${AWS_ACCESS_KEY_ID:your-access-key}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY:your-secret-key}
